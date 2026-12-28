@@ -12,16 +12,17 @@ ClutterTrack is a local command-line tool for tracking what appears in a room ov
 
 ## Requirements
 
-- Python 3.10 or newer
+- Python 3.12 or newer
 - A local Python virtual environment
 - Internet access the first time YOLO11 downloads `yolo11n.pt`
 
 ## Install
 
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) first.
+
 ```bash
-python -m venv .venv
+uv sync --locked --extra test
 source .venv/bin/activate
-pip install --require-hashes -r requirements.txt
 ```
 
 ## Usage
@@ -86,7 +87,7 @@ The default database path is `~/.clutter_track.db`. Pass `--db` to any command t
 - `detector.py`: YOLO11 object detection wrapper.
 - `tracker.py`: SQLite persistence and aggregate queries.
 - `analyzer.py`: frequency, recency, and recommendation logic.
-- `requirements.txt`: Python runtime dependencies.
+- `uv.lock`: resolved Python dependencies used by CI and Dependabot.
 
 ## Development Notes
 
@@ -94,9 +95,9 @@ The first scan may take longer because `ultralytics` downloads the YOLO11n model
 
 Generated files such as `__pycache__/`, `.DS_Store`, local databases, virtual environments, and downloaded model weights are intentionally ignored.
 
-## Maintenance (2026-11-06)
+## Maintenance
 
-Requires Python 3.12+. Install `pip install --require-hashes -r requirements.txt`, then `pip install --no-deps -e .`. Run `pytest`. The `scan --model yolo11n.pt` default uses YOLO11 nano; choose another trusted weights file with `--model`. Existing `--room` and photo paths are retained. `cluttertrack report --room office --output office.html` exports scan counts and presence trends. Empty detections now count as scans.
+Requires Python 3.12+. Install `uv sync --locked --extra test`. Run `uv run --locked --extra test pytest`. To use pip, first export the same graph with `uv export --locked --extra test --no-emit-project -o requirements.txt`, then run `pip install --require-hashes -r requirements.txt` and `pip install --no-deps -e .`. The `scan --model yolo11n.pt` default uses YOLO11 nano; choose another trusted weights file with `--model`. Existing `--room` and photo paths are retained. `cluttertrack report --room office --output office.html` exports scan counts and presence trends. Empty detections now count as scans.
 
 
 ## Dependency audit scope

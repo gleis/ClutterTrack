@@ -9,16 +9,11 @@ updates:
       minor-and-patch:
         patterns: ["*"]
         update-types: ["minor", "patch"]
-  - package-ecosystem: "pip"
+  - package-ecosystem: "uv"
     directory: "/"
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
-    # Torch currently selects SymPy 1.14, which requires mpmath <1.4.
-    # Revisit this constraint when that upstream requirement changes.
-    ignore:
-      - dependency-name: "mpmath"
-        versions: [">=1.4"]
     groups:
       minor-and-patch:
         patterns: ["*"]

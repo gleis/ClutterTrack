@@ -15,3 +15,7 @@ build/
 dist/
 *.egg-info/
 .pytest_cache/
+
+# Optional exports from the canonical uv.lock.
+/requirements.txt
+/requirements.audit.txt
