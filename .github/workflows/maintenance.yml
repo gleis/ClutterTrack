@@ -1,5 +1,11 @@
 name: Maintenance
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+concurrency:
+  group: maintenance-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -10,8 +16,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install --require-hashes -r requirements.lock
+      - run: pip install --require-hashes -r requirements.txt
       - run: pip install --no-deps -e .
       - run: pytest
       - run: pip install pip-audit
-      - run: pip-audit -r requirements.lock --disable-pip --no-deps
+      - name: Audit dependencies with the documented ImageMath warning
+        run: |
+          echo "::warning title=Pillow CVE-2026-137940::The unreleased fix affects ImageMath integer divide/modulo, which this app does not use. See README audit scope."
+          pip-audit -r requirements.txt --disable-pip --no-deps --ignore-vuln CVE-2026-137940

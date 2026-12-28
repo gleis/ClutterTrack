@@ -21,7 +21,7 @@ ClutterTrack is a local command-line tool for tracking what appears in a room ov
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install --require-hashes -r requirements.lock
+pip install --require-hashes -r requirements.txt
 ```
 
 ## Usage
@@ -96,4 +96,13 @@ Generated files such as `__pycache__/`, `.DS_Store`, local databases, virtual en
 
 ## Maintenance (2026-11-06)
 
-Requires Python 3.12+. Install `pip install --require-hashes -r requirements.lock`, then `pip install --no-deps -e .`. Run `pytest`. The `scan --model yolo11n.pt` default uses YOLO11 nano; choose another trusted weights file with `--model`. Existing `--room` and photo paths are retained. `cluttertrack report --room office --output office.html` exports scan counts and presence trends. Empty detections now count as scans.
+Requires Python 3.12+. Install `pip install --require-hashes -r requirements.txt`, then `pip install --no-deps -e .`. Run `pytest`. The `scan --model yolo11n.pt` default uses YOLO11 nano; choose another trusted weights file with `--model`. Existing `--room` and photo paths are retained. `cluttertrack report --room office --output office.html` exports scan counts and presence trends. Empty detections now count as scans.
+
+
+## Dependency audit scope
+
+CI reports CVE-2026-137940 as a warning while Pillow 13.1.0 is awaiting release.
+The finding requires ImageMath integer division or modulo on signed mode-I pixels.
+The detector and report code do not call ImageMath. Other audit findings still fail
+CI. Remove this exception when the patched Pillow release is available or before
+adding ImageMath expressions. [Upstream advisory](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9)
